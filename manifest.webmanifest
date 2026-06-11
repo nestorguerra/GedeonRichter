@@ -1,0 +1,15 @@
+{
+  "name": "Encuentros de Dirección · Gedeon Richter",
+  "short_name": "Encuentros GR",
+  "description": "Agenda, ponentes y guía práctica del Encuentro de Dirección con Gedeon Richter — 11 de junio de 2026, IE Tower (Madrid).",
+  "lang": "es",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e8edf7",
+  "theme_color": "#eef2f9",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

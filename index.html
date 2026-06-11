@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#eef2f9">
+<meta name="description" content="Agenda, ponentes y guía práctica del Encuentro de Dirección con Gedeon Richter — 11 de junio de 2026, IE Tower (Madrid).">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Encuentros GR">
+<title>Encuentros de Dirección · Gedeon Richter</title>
+<style>
+  :root{
+    --ink:#0c1b33;
+    --ink-soft:rgba(12,27,51,.62);
+    --ink-faint:rgba(12,27,51,.42);
+    --glass:rgba(255,255,255,.52);
+    --glass-strong:rgba(255,255,255,.72);
+    --glass-border:rgba(255,255,255,.65);
+    --glass-inner:rgba(255,255,255,.35);
+    --accent:#0b63e5;
+    --accent-soft:rgba(11,99,229,.12);
+    --live:#0bb07b;
+    --radius-l:26px;
+    --radius-m:20px;
+    --shadow:0 18px 44px -18px rgba(12,27,51,.28), 0 2px 8px rgba(12,27,51,.06);
+    --shadow-soft:0 10px 28px -14px rgba(12,27,51,.22);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    background:#e8edf7;
+    min-height:100vh;
+    min-height:100dvh;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+
+  /* ---------- Fondo: gradiente animado ---------- */
+  .bg{position:fixed;inset:0;z-index:-2;background:linear-gradient(165deg,#eef3fb 0%,#e4ebf8 50%,#eaf0fa 100%)}
+  .blob{position:fixed;border-radius:50%;filter:blur(70px);z-index:-1;opacity:.55;will-change:transform}
+  .blob-1{width:62vmax;height:62vmax;background:radial-gradient(circle at 35% 35%,#5e9bff,transparent 65%);top:-22vmax;left:-18vmax;animation:drift1 26s ease-in-out infinite alternate}
+  .blob-2{width:55vmax;height:55vmax;background:radial-gradient(circle at 60% 40%,#8f7bff,transparent 65%);top:28%;right:-24vmax;animation:drift2 32s ease-in-out infinite alternate}
+  .blob-3{width:48vmax;height:48vmax;background:radial-gradient(circle at 50% 50%,#3fd6c5,transparent 65%);bottom:-18vmax;left:8%;animation:drift3 29s ease-in-out infinite alternate}
+  @keyframes drift1{from{transform:translate(0,0) scale(1)}to{transform:translate(9vmax,7vmax) scale(1.12)}}
+  @keyframes drift2{from{transform:translate(0,0) scale(1)}to{transform:translate(-10vmax,-6vmax) scale(1.08)}}
+  @keyframes drift3{from{transform:translate(0,0) scale(1)}to{transform:translate(7vmax,-8vmax) scale(1.15)}}
+  @media (prefers-reduced-motion:reduce){
+    .blob{animation:none}
+    *{transition:none!important;animation-duration:.01ms!important}
+  }
+
+  /* ---------- Capa cristal genérica ---------- */
+  .glass{
+    background:var(--glass);
+    backdrop-filter:blur(26px) saturate(1.6);
+    -webkit-backdrop-filter:blur(26px) saturate(1.6);
+    border:1px solid var(--glass-border);
+    box-shadow:var(--shadow-soft), inset 0 1px 0 var(--glass-inner);
+  }
+
+  .wrap{max-width:560px;margin:0 auto;padding:0 16px calc(96px + env(safe-area-inset-bottom))}
+
+  /* ---------- Cabecera ---------- */
+  header{padding-top:calc(18px + env(safe-area-inset-top))}
+  .hero{
+    border-radius:var(--radius-l);
+    padding:26px 22px 24px;
+    position:relative;
+    overflow:hidden;
+    box-shadow:var(--shadow), inset 0 1px 0 var(--glass-inner);
+  }
+  .hero::after{
+    content:"";position:absolute;top:-60%;left:-30%;width:80%;height:160%;
+    background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);
+    transform:rotate(8deg);pointer-events:none;
+    animation:sheen 9s ease-in-out infinite;
+  }
+  @keyframes sheen{0%,55%{transform:translateX(-120%) rotate(8deg)}75%,100%{transform:translateX(260%) rotate(8deg)}}
+  .eyebrow{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  .hero h1{font-size:clamp(24px,6.4vw,30px);line-height:1.12;font-weight:800;letter-spacing:-.022em}
+  .hero h1 span{color:var(--accent)}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:12.5px;font-weight:600;color:var(--ink-soft);
+    background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.7);
+    border-radius:999px;padding:6px 12px;
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  }
+  .chip svg{width:13px;height:13px;flex:none;stroke:var(--accent)}
+  .now-banner{
+    display:none;margin-top:14px;border-radius:16px;padding:11px 14px;
+    background:rgba(11,176,123,.14);border:1px solid rgba(11,176,123,.3);
+    font-size:13px;font-weight:600;color:#066a4a;
+    align-items:center;gap:8px;
+  }
+  .now-banner.visible{display:flex}
+  .pulse{width:8px;height:8px;border-radius:50%;background:var(--live);flex:none;animation:pulse 1.6s ease-in-out infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(11,176,123,.45)}50%{box-shadow:0 0 0 6px rgba(11,176,123,0)}}
+
+  /* ---------- Tabs (segmented control) ---------- */
+  nav{
+    position:sticky;top:calc(10px + env(safe-area-inset-top));z-index:50;
+    margin:16px 0 18px;border-radius:999px;padding:5px;
+    display:grid;grid-template-columns:repeat(4,1fr);
+    background:rgba(255,255,255,.5);
+    backdrop-filter:blur(30px) saturate(1.7);-webkit-backdrop-filter:blur(30px) saturate(1.7);
+    border:1px solid var(--glass-border);
+    box-shadow:var(--shadow-soft), inset 0 1px 0 var(--glass-inner);
+  }
+  nav button{
+    appearance:none;border:0;background:transparent;cursor:pointer;
+    font:inherit;font-size:13.5px;font-weight:650;color:var(--ink-soft);
+    padding:10px 4px;border-radius:999px;position:relative;z-index:1;
+    transition:color .25s;
+  }
+  nav button.active{color:#fff}
+  nav .pill{
+    position:absolute;top:5px;bottom:5px;border-radius:999px;z-index:0;
+    background:linear-gradient(135deg,#1672ee,#0b55c9);
+    box-shadow:0 6px 16px -6px rgba(11,99,229,.55), inset 0 1px 0 rgba(255,255,255,.35);
+    transition:left .32s cubic-bezier(.32,.9,.35,1), width .32s cubic-bezier(.32,.9,.35,1);
+  }
+
+  /* ---------- Secciones ---------- */
+  section{display:none;animation:fadeUp .35s ease both}
+  section.active{display:block}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .section-title{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin:6px 4px 12px}
+
+  /* ---------- Agenda ---------- */
+  .session{
+    border-radius:var(--radius-m);
+    padding:16px 16px 16px 14px;
+    margin-bottom:12px;
+    display:flex;gap:14px;
+    position:relative;overflow:hidden;
+    transition:transform .2s ease;
+  }
+  .session:active{transform:scale(.985)}
+  .s-time{flex:none;width:54px;text-align:right;padding-top:2px}
+  .s-time .start{font-size:15px;font-weight:750;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+  .s-time .end{font-size:12px;color:var(--ink-faint);font-variant-numeric:tabular-nums;margin-top:2px}
+  .s-body{flex:1;min-width:0}
+  .s-kind{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:4px}
+  .s-title{font-size:16px;font-weight:700;line-height:1.28;letter-spacing:-.012em}
+  .s-speaker{font-size:13.5px;color:var(--ink-soft);margin-top:5px;display:flex;align-items:center;gap:6px}
+  .s-speaker svg{width:13px;height:13px;stroke:var(--ink-faint);flex:none}
+  .s-loc{font-size:12.5px;color:var(--accent);font-weight:600;margin-top:4px}
+  .session.break-card{background:rgba(255,255,255,.34);border-style:dashed}
+  .session.break-card .s-title{font-weight:650;color:var(--ink-soft)}
+
+  .session.live{
+    background:rgba(255,255,255,.68);
+    border:1.5px solid rgba(11,176,123,.55);
+    box-shadow:0 14px 36px -12px rgba(11,176,123,.35), inset 0 1px 0 rgba(255,255,255,.6);
+  }
+  .badge-live{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+    color:#066a4a;background:rgba(11,176,123,.16);
+    border-radius:999px;padding:4px 10px;margin-bottom:7px;
+  }
+  .badge-next{
+    display:inline-flex;align-items:center;
+    font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--accent);background:var(--accent-soft);
+    border-radius:999px;padding:4px 10px;margin-bottom:7px;
+  }
+  .progress{height:4px;border-radius:999px;background:rgba(12,27,51,.08);margin-top:12px;overflow:hidden}
+  .progress i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#0bb07b,#3fd6c5);transition:width 1s linear}
+  .session.past{opacity:.5}
+  .session.past .s-title{text-decoration:none}
+
+  .pre-event{
+    border-radius:var(--radius-m);padding:14px 16px;margin-bottom:14px;
+    background:rgba(143,123,255,.1);border:1px solid rgba(143,123,255,.28);
+    font-size:13.5px;color:var(--ink-soft);line-height:1.45;
+  }
+  .pre-event strong{color:var(--ink);font-weight:700}
+
+  /* ---------- Ponentes ---------- */
+  .person{
+    border-radius:var(--radius-m);padding:18px;margin-bottom:12px;
+    display:flex;gap:15px;align-items:flex-start;
+  }
+  .avatar{
+    flex:none;width:54px;height:54px;border-radius:50%;
+    display:grid;place-items:center;
+    font-size:17px;font-weight:800;color:#fff;letter-spacing:-.02em;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.4), 0 6px 14px -6px rgba(12,27,51,.4);
+  }
+  .av-1{background:linear-gradient(135deg,#1672ee,#0b4fb8)}
+  .av-2{background:linear-gradient(135deg,#7a5cff,#5436d6)}
+  .av-3{background:linear-gradient(135deg,#0bb07b,#078a86)}
+  .av-4{background:linear-gradient(135deg,#ff7d49,#e8512f)}
+  .av-5{background:linear-gradient(135deg,#3aa7e8,#1672ee)}
+  .p-name{font-size:16.5px;font-weight:750;letter-spacing:-.015em}
+  .p-role{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:3px 0 6px}
+  .p-bio{font-size:13.5px;line-height:1.5;color:var(--ink-soft)}
+  .p-session{
+    margin-top:9px;display:inline-flex;align-items:center;gap:6px;
+    font-size:12px;font-weight:650;color:var(--ink-soft);
+    background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.7);
+    border-radius:999px;padding:5px 11px;
+  }
+  .p-session svg{width:12px;height:12px;stroke:var(--accent);flex:none}
+
+  /* ---------- Sede ---------- */
+  .map-card{border-radius:var(--radius-l);overflow:hidden;margin-bottom:14px;box-shadow:var(--shadow)}
+  .map-card iframe{display:block;width:100%;height:300px;border:0;filter:saturate(1.05)}
+  .map-foot{padding:16px 18px;background:var(--glass-strong);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-top:1px solid var(--glass-border)}
+  .map-foot h3{font-size:16.5px;font-weight:750;letter-spacing:-.015em}
+  .map-foot p{font-size:13.5px;color:var(--ink-soft);margin-top:3px;line-height:1.45}
+  .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:7px;
+    border-radius:14px;padding:12px;font-size:14px;font-weight:700;
+    text-decoration:none;letter-spacing:-.01em;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn-primary{background:linear-gradient(135deg,#1672ee,#0b55c9);color:#fff;box-shadow:0 8px 20px -8px rgba(11,99,229,.6)}
+  .btn-ghost{background:rgba(255,255,255,.6);color:var(--ink);border:1px solid var(--glass-border)}
+  .btn svg{width:15px;height:15px;flex:none}
+
+  .info-grid{display:grid;gap:12px}
+  .info-card{border-radius:var(--radius-m);padding:17px 18px}
+  .info-card h4{font-size:14.5px;font-weight:750;display:flex;align-items:center;gap:8px;letter-spacing:-.01em}
+  .info-card h4 svg{width:16px;height:16px;stroke:var(--accent);flex:none}
+  .info-card p{font-size:13.5px;color:var(--ink-soft);line-height:1.55;margin-top:7px}
+  .info-card a{color:var(--accent);font-weight:650;text-decoration:none}
+
+  /* ---------- Footer ---------- */
+  footer{margin-top:26px;text-align:center;font-size:11.5px;color:var(--ink-faint);line-height:1.6;padding-bottom:8px}
+  footer b{color:var(--ink-soft);font-weight:700}
+
+  @media(min-width:560px){
+    .hero{padding:32px 30px 28px}
+    .map-card iframe{height:340px}
+  }
+</style>
+</head>
+<body>
+
+<div class="bg"></div>
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+
+<div class="wrap">
+
+  <header>
+    <div class="hero glass">
+      <div class="eyebrow">Gedeon Richter · Unidad de Fertilidad</div>
+      <h1>Encuentros de <span>Dirección</span></h1>
+      <div class="hero-meta">
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Jueves, 11 junio 2026</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>IE Tower · Planta 24</span>
+      </div>
+      <div class="now-banner" id="nowBanner">
+        <span class="pulse"></span><span id="nowText"></span>
+      </div>
+    </div>
+  </header>
+
+  <nav id="tabs" aria-label="Secciones">
+    <div class="pill" id="pill"></div>
+    <button class="active" data-tab="agenda">Agenda</button>
+    <button data-tab="ponentes">Ponentes</button>
+    <button data-tab="sede">Sede</button>
+    <button data-tab="info">Info</button>
+  </nav>
+
+  <!-- ================= AGENDA ================= -->
+  <section id="agenda" class="active">
+    <div class="pre-event">
+      <strong>Cena de bienvenida</strong> · Miércoles 10, 21:00 h<br>
+      Restaurante Rubaiyat — Calle de Juan Ramón Jiménez, 37
+    </div>
+
+    <div class="section-title">Jueves 11 de junio</div>
+    <div id="agendaList"></div>
+  </section>
+
+  <!-- ================= PONENTES ================= -->
+  <section id="ponentes">
+    <div class="section-title">Dirección de la jornada</div>
+
+    <div class="person glass">
+      <div class="avatar av-4">EB</div>
+      <div>
+        <div class="p-name">Dr. Ernesto Bosch</div>
+        <div class="p-role">Director · IVI Valencia</div>
+        <p class="p-bio">Codirige la jornada. Referente en medicina reproductiva al frente de uno de los principales centros de fertilidad de Europa.</p>
+        <span class="p-session"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>09:45 · Presentación y 16:50 · Cierre</span>
+      </div>
+    </div>
+
+    <div class="person glass">
+      <div class="avatar av-5">CH</div>
+      <div>
+        <div class="p-name">Dra. Corazón Hernández</div>
+        <div class="p-role">Directora Unidad de Reproducción · Fundación Jiménez Díaz</div>
+        <p class="p-bio">Codirige la jornada. Lidera la unidad de reproducción asistida de la Fundación Jiménez Díaz en Madrid.</p>
+        <span class="p-session"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>09:45 · Presentación y 16:50 · Cierre</span>
+      </div>
+    </div>
+
+    <div class="section-title" style="margin-top:22px">Ponentes</div>
+
+    <div class="person glass">
+      <div class="avatar av-1">AG</div>
+      <div>
+        <div class="p-name">Antonio García Romero</div>
+        <div class="p-role">IE Business School</div>
+        <p class="p-bio">Profesor de innovación sanitaria en IE Business School y director académico del programa Disrupting Healthcare with Generative AI. Colaborador afiliado del Meta-Research Innovation Center (METRICS).</p>
+        <span class="p-session"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>10:00 · Medicina basada en el valor</span>
+      </div>
+    </div>
+
+    <div class="person glass">
+      <div class="avatar av-2">NG</div>
+      <div>
+        <div class="p-name">Néstor Guerra</div>
+        <div class="p-role">Consultor · Tecnología e innovación</div>
+        <p class="p-bio">Consultor en tecnología e innovación corporativa, posicionado como uno de los líderes en innovación e inteligencia artificial aplicada al mundo empresarial.</p>
+        <span class="p-session"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>12:05 · Liderazgo, salvando vidas con bits</span>
+      </div>
+    </div>
+
+    <div class="person glass">
+      <div class="avatar av-3">NJ</div>
+      <div>
+        <div class="p-name">Nieves Jerez</div>
+        <div class="p-role">Headspring · IE Business School</div>
+        <p class="p-bio">Profesora de Headspring y de IE Business School en Habilidades Directivas. Consejera Delegada del Grupo Luria. Licenciada en Psicología.</p>
+        <span class="p-session"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>15:15 · Nuevo perfil sanitario y del paciente</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SEDE ================= -->
+  <section id="sede">
+    <div class="map-card">
+      <iframe
+        title="Mapa IE Tower"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=IE%20Tower%2C%20Paseo%20de%20la%20Castellana%20259E%2C%20Madrid&z=15&output=embed">
+      </iframe>
+      <div class="map-foot">
+        <h3>IE Tower — Planta 24</h3>
+        <p>Paseo de la Castellana, 259E · 28046 Madrid<br>Acceso por recepción principal; indica que asistes al encuentro de Gedeon Richter.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://maps.apple.com/?q=IE+Tower+Paseo+de+la+Castellana+259E+Madrid" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            Apple Maps
+          </a>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=IE+Tower+Paseo+de+la+Castellana+259E+Madrid" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l19-8-8 19-2.5-8.5L3 11z"/></svg>
+            Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card glass">
+        <h4><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M2 12h20M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Cómo llegar</h4>
+        <p><b>Metro</b> · Begoña (L10), 8 min a pie.<br><b>Cercanías</b> · Chamartín, 10 min a pie.<br><b>Coche</b> · parking público en el propio edificio (Caleido).</p>
+      </div>
+      <div class="info-card glass">
+        <h4><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5"/></svg>Cena de bienvenida · Miér. 10</h4>
+        <p>21:00 h · Restaurante Rubaiyat<br>Calle de Juan Ramón Jiménez, 37 · 28036 Madrid<br><a href="https://www.google.com/maps/search/?api=1&query=Restaurante+Rubaiyat+Juan+Ram%C3%B3n+Jim%C3%A9nez+37+Madrid" target="_blank" rel="noopener">Ver en el mapa →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INFO ================= -->
+  <section id="info">
+    <div class="info-grid">
+      <div class="info-card glass">
+        <h4><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12.5a11 11 0 0 1 14 0M8 16a6.5 6.5 0 0 1 8 0M11.5 19.5h1"/></svg>Wifi</h4>
+        <p>Red de invitados de IE Tower disponible en la planta 24. Las credenciales se facilitan en el café de bienvenida.</p>
+      </div>
+      <div class="info-card glass">
+        <h4><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Horario clave</h4>
+        <p>Llegada y acreditación desde las <b>09:15</b> (café de bienvenida en planta 24). Cierre de la jornada a las <b>17:00</b>. La comida (13:55–15:15) se sirve en la misma planta.</p>
+      </div>
+      <div class="info-card glass">
+        <h4><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20.5 14.5v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5h3l1.5 4-2 1.5a14 14 0 0 0 6 6l1.5-2 4 1.5z"/></svg>Organización</h4>
+        <p>Evento organizado por <b>Headspring</b> (joint venture de Financial Times e IE Business School) para Gedeon Richter. Para cualquier incidencia durante la jornada, dirígete al equipo de coordinación en la entrada de la sala.</p>
+      </div>
+      <div class="info-card glass">
+        <h4><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>Recomendaciones</h4>
+        <p>Vestimenta business casual. Trae el móvil cargado: la sesión de las 12:05 incluye dinámicas con IA en vivo. Las vistas desde la planta 24 merecen llegar con margen.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <b>Encuentros de Dirección con Gedeon Richter</b><br>
+    Dr. Ernesto Bosch · Dra. Corazón Hernández — Dirección de la jornada<br>
+    Headspring · Financial Times · IE Business School
+  </footer>
+
+</div>
+
+<script>
+/* ---------- Datos de agenda ---------- */
+const EVENT_DAY = "2026-06-11";
+const SESSIONS = [
+  {start:"09:15", end:"09:30", kind:"Recepción", title:"Café de bienvenida", loc:"Planta 24 · IE Tower", brk:true},
+  {start:"09:30", end:"09:45", kind:"Apertura", title:"Bienvenida Gedeon Richter", speaker:"Mario Gómez — Director Unidad de Negocio de Fertilidad"},
+  {start:"09:45", end:"10:00", kind:"Apertura", title:"Presentación de la jornada", speaker:"Dra. Corazón Hernández · Dr. Ernesto Bosch"},
+  {start:"10:00", end:"11:50", kind:"Ponencia", title:"Medicina basada en el valor: ¿qué me diferencia?", speaker:"Antonio García Romero"},
+  {start:"11:50", end:"12:05", kind:"Pausa", title:"Break", brk:true},
+  {start:"12:05", end:"13:55", kind:"Ponencia", title:"Liderazgo en los tiempos actuales, salvando vidas con bits", speaker:"Néstor Guerra"},
+  {start:"13:55", end:"15:15", kind:"Pausa", title:"Comida", brk:true},
+  {start:"15:15", end:"16:50", kind:"Ponencia", title:"Nuevo perfil sanitario y del paciente: ¿experto en IA?", speaker:"Nieves Jerez"},
+  {start:"16:50", end:"17:00", kind:"Cierre", title:"Cierre de la jornada", speaker:"Dra. Corazón Hernández · Dr. Ernesto Bosch"}
+];
+
+const mins = t => { const [h,m] = t.split(":").map(Number); return h*60+m; };
+const personIcon = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>';
+
+function nowState(){
+  const n = new Date();
+  const pad = x => String(x).padStart(2,"0");
+  const today = `${n.getFullYear()}-${pad(n.getMonth()+1)}-${pad(n.getDate())}`;
+  const cur = n.getHours()*60 + n.getMinutes();
+  return {isEventDay: today === EVENT_DAY, before: today < EVENT_DAY, cur};
+}
+
+function render(){
+  const st = nowState();
+  let liveIdx = -1, nextIdx = -1;
+  if (st.isEventDay){
+    SESSIONS.forEach((s,i)=>{
+      if (st.cur >= mins(s.start) && st.cur < mins(s.end)) liveIdx = i;
+    });
+    if (liveIdx === -1){
+      nextIdx = SESSIONS.findIndex(s => st.cur < mins(s.start));
+    }
+  }
+
+  const list = document.getElementById("agendaList");
+  list.innerHTML = SESSIONS.map((s,i)=>{
+    const past = st.isEventDay && st.cur >= mins(s.end);
+    const live = i === liveIdx;
+    const next = i === nextIdx;
+    let badge = "";
+    if (live) badge = '<span class="badge-live"><span class="pulse"></span>En curso</span><br>';
+    else if (next) badge = '<span class="badge-next">A continuación</span><br>';
+    let prog = "";
+    if (live){
+      const pct = Math.round((st.cur - mins(s.start)) / (mins(s.end)-mins(s.start)) * 100);
+      prog = `<div class="progress"><i style="width:${pct}%"></i></div>`;
+    }
+    return `
+    <article class="session glass ${s.brk?'break-card':''} ${live?'live':''} ${past?'past':''}">
+      <div class="s-time"><div class="start">${s.start}</div><div class="end">${s.end}</div></div>
+      <div class="s-body">
+        ${badge}
+        <div class="s-kind">${s.kind}</div>
+        <div class="s-title">${s.title}</div>
+        ${s.speaker?`<div class="s-speaker">${personIcon}${s.speaker}</div>`:""}
+        ${s.loc?`<div class="s-loc">${s.loc}</div>`:""}
+        ${prog}
+      </div>
+    </article>`;
+  }).join("");
+
+  // Banner superior
+  const banner = document.getElementById("nowBanner");
+  const txt = document.getElementById("nowText");
+  if (liveIdx >= 0){
+    txt.textContent = `Ahora: ${SESSIONS[liveIdx].title}`;
+    banner.classList.add("visible");
+  } else if (nextIdx >= 0){
+    txt.textContent = `A continuación (${SESSIONS[nextIdx].start}): ${SESSIONS[nextIdx].title}`;
+    banner.classList.add("visible");
+  } else {
+    banner.classList.remove("visible");
+  }
+}
+
+render();
+setInterval(render, 60000);
+
+/* ---------- Tabs ---------- */
+const tabs = document.getElementById("tabs");
+const pill = document.getElementById("pill");
+const buttons = [...tabs.querySelectorAll("button")];
+
+function movePill(btn){
+  pill.style.left = btn.offsetLeft + "px";
+  pill.style.width = btn.offsetWidth + "px";
+}
+function activate(name){
+  buttons.forEach(b=>{
+    const on = b.dataset.tab === name;
+    b.classList.toggle("active", on);
+    if (on) movePill(b);
+  });
+  document.querySelectorAll("section").forEach(s=>{
+    s.classList.toggle("active", s.id === name);
+  });
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+buttons.forEach(b => b.addEventListener("click", ()=>activate(b.dataset.tab)));
+window.addEventListener("resize", ()=>{
+  const act = buttons.find(b=>b.classList.contains("active"));
+  if (act) movePill(act);
+});
+movePill(buttons[0]);
+
+/* ---------- Service worker (offline) ---------- */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(()=>{});
+  });
+}
+</script>
+</body>
+</html>
